@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>楊予凱 機動學電腦作業</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <h1>機動學電腦作業</h1>
+        <h3>楊予凱 機械二 B13502059</h3>
+        
+        <div class="container">
+            <h2>1. 機構動畫模擬 (Animation)</h2>
+            <div class="controls">
+                <label>輸入轉速 (RPM): <input type="number" id="rpmInput" value="12" style="width: 60px;"></label>
+                <button onclick="toggleAnimation()" id="animBtn">播放/暫停</button>
+                <p>目前角度 Theta2: <span id="thetaDisplay">0</span></p>
+            </div>
+            <canvas id="animationCanvas" width="800" height="500"></canvas>
+        </div>
+
+        <div class="container">
+            <h2>2. 圖表分析 (Results)</h2>
+            <div id="plot_pos_D" class="chart-box"></div>
+            <div id="plot_ang_4" class="chart-box"></div>
+            
+            <h3>Case 1: &omega;2 = 12 rpm, &alpha;2 = 0</h3>
+            <div id="plot_case1_vel_acc" class="chart-box"></div>
+            <div id="plot_case1_ang" class="chart-box"></div>
+
+            <h3>Case 2: &omega;2 = 0 rpm, &alpha;2 = 3 rad/s²</h3>
+            <div id="plot_case2_vel_acc" class="chart-box"></div>
+            <div id="plot_case2_ang" class="chart-box"></div>
+        </div>
+
+        <div class="container">
+            <h2>3. 極值數據摘要</h2>
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>最小值</th>
+                        <th>最大值</th>
+                        <th>行程/範圍</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
